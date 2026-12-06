@@ -722,6 +722,20 @@ const cardArt = Effect.gen(function* () {
   yield* sql`ALTER TABLE cards ADD COLUMN art_path text`
 })
 
+/**
+ * The listings' HNSW index held a vector for every listing ever made, the
+ * generator's withdrawn ones too, and no query used it: meaning search and
+ * the matcher work out similarity row by row for listings their filters
+ * already picked, and never order listings by vector distance. On the live
+ * demo it had grown to about 120 MB of a 500 MB volume, a month after launch.
+ * A query that ever does order by distance wants a partial index on active
+ * listings instead, which stays the size of the market.
+ */
+const dropListingVectorIndex = Effect.gen(function* () {
+  const sql = yield* SqlClient
+  yield* sql`DROP INDEX IF EXISTS listings_embedding_idx`
+})
+
 export const migrations = {
   "0001_init": init,
   "0002_agent": agent,
@@ -736,5 +750,6 @@ export const migrations = {
   "0011_whole_search_vectors": wholeSearchVectors,
   "0012_agent_chat": agentChat,
   "0013_card_names": cardNames,
-  "0014_card_art": cardArt
+  "0014_card_art": cardArt,
+  "0015_drop_listing_vector_index": dropListingVectorIndex
 }

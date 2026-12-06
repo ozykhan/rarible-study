@@ -4,7 +4,11 @@ import { SqlClient } from "effect/sql/SqlClient"
 import { CatalogRepo } from "../catalog/CatalogRepo.ts"
 import { AppConfig } from "../config.ts"
 
-/** Generated listings beyond this many are withdrawn, oldest first, so the demo database stays small. */
+/**
+ * Generated listings beyond this many are withdrawn, oldest first, so the
+ * market stays a steady size. Withdrawing keeps the row; jobs/prune.ts
+ * deletes it a day later, so the database stays small too.
+ */
 export const MAX_ACTIVE_GENERATED = 150
 
 /** One past the highest VLT- number. Bulk vault items (VLB-) are not counted; the predicate matches a partial index. */

@@ -1,7 +1,7 @@
 /**
  * The backend process: runs migrations, serves HTTP, and keeps new listings
- * arriving, serves the MCP endpoint, runs the watcher that starts agent runs,
- * and keeps card tags current.
+ * arriving (and deletes old withdrawn ones), serves the MCP endpoint, runs the
+ * watcher that starts agent runs, and keeps card tags current.
  */
 import { createServer } from "node:http"
 import { NodeHttpServer, NodeRuntime } from "@effect/platform-node"
@@ -11,6 +11,7 @@ import { SqlClient } from "effect/sql/SqlClient"
 import { migrate } from "./db/Database.ts"
 import { CardVectorsJobLive } from "./jobs/cardVectors.ts"
 import { GeneratorLive } from "./jobs/generator.ts"
+import { PruneLive } from "./jobs/prune.ts"
 import { SearchSyncJobLive } from "./jobs/searchSync.ts"
 import { TaggerLive } from "./jobs/tagger.ts"
 import { WatcherLive } from "./jobs/watcher.ts"
@@ -96,6 +97,7 @@ const Routes = Layer.mergeAll(Health, McpRoute, WebApiRoutes).pipe(Layer.provide
 const Main = Layer.mergeAll(
   HttpRouter.serve(Routes),
   GeneratorLive,
+  PruneLive,
   WatcherLive,
   TaggerLive,
   CardVectorsJobLive,
