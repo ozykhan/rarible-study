@@ -85,6 +85,8 @@ export class AppConfig extends Context.Service<
     readonly taggerIntervalSeconds: number
     /** Seconds between runs that write search vectors for new and changed cards. 0 turns it off. */
     readonly cardVectorsIntervalSeconds: number
+    /** Seconds between runs that delete old withdrawn generated listings. 0 turns it off. */
+    readonly pruneIntervalSeconds: number
     /** Where spans go over OTLP/HTTP, from the standard OpenTelemetry variables. Null when nothing is set. */
     readonly otlp: OtlpSettings | null
     /** How purchases pay: a simulated ledger, or SPL token transfers on Solana devnet. */
@@ -144,6 +146,7 @@ const config = Config.all({
   watcherIntervalSeconds: Config.Number("WATCHER_INTERVAL_SECONDS").pipe(Config.withDefault(15)),
   taggerIntervalSeconds: Config.Number("TAGGER_INTERVAL_SECONDS").pipe(Config.withDefault(600)),
   cardVectorsIntervalSeconds: Config.Number("CARD_VECTORS_INTERVAL_SECONDS").pipe(Config.withDefault(60)),
+  pruneIntervalSeconds: Config.Number("PRUNE_INTERVAL_SECONDS").pipe(Config.withDefault(60)),
   otlp: Config.all({
     tracesEndpoint: optionalString("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"),
     endpoint: optionalString("OTEL_EXPORTER_OTLP_ENDPOINT"),
