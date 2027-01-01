@@ -9,9 +9,9 @@
   },
   "dependencies": {
     "@slabwatch/domain": "workspace:*",
-    "effect": "4.1.2"
+    "effect": "4.2.2"
   },
   "devDependencies": {
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }
